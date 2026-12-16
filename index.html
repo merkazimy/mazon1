@@ -13,18 +13,17 @@
 
   <!-- תגיות שיתוף לרשתות חברתיות (Open Graph: WhatsApp, Facebook, Telegram) -->
   <!--
-    הנחיה חשובה להטמעת תמונת השיתוף:
-    וואטסאפ, פייסבוק ו-X/Twitter אינם תומכים בתמונות מוטמעות כקוד (Base64 Data URI) בתגית og:image,
-    אלא דורשים קובץ תמונה חיצוני נגיש בכתובת HTTPS.
-    כדי שהתמונה תופיע בשיתוף:
-    1. הורידו את התמונה שנוצרה ושמרו אותה בשם: og-image.jpg
-    2. העלו את הקובץ og-image.jpg לאותה תיקייה שבה נמצא קובץ ה-index.html בשרת האחסון (כגון Netlify / GitHub Pages).
+    הנחיה חשובה לפייסבוק ווואטסאפ:
+    סורקי פייסבוק ווואטסאפ אינם מריצים JavaScript, ולכן לאחר העלאת האתר לאוויר
+    מומלץ להחליף את הנתיב היחסי ./og-image.jpg בתגיות og:image, og:image:secure_url ו-twitter:image
+    בכתובת ה-HTTPS המלאה של התמונה (לדוגמה: https://your-site.netlify.app/og-image.jpg).
   -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
   <meta property="og:title" content="שלחו וואטספ בקליק לשרי הממשלה: לא צריכים להיות ילדות וילדים רעבים בישראל">
   <meta property="og:description" content="כל ילד שלישי בישראל חי בחוסר ביטחון תזונתי. לחצו כדי לשלוח הודעת וואטסאפ לשרים ולדרוש תקצוב למיזם לביטחון תזונתי ולאוכל בבתי ספר.">
   <meta property="og:image" content="./og-image.jpg">
+  <meta property="og:image:secure_url" content="./og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
