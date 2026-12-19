@@ -34,6 +34,19 @@
     body {
       font-family: 'Heebo', sans-serif;
     }
+    .msg-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .msg-summary::-webkit-details-marker { display: none; }
+    .msg-chevron { flex-shrink: 0; transition: transform .2s; }
+    .msg-box[open] .msg-chevron { transform: rotate(180deg); }
+    @media (max-width: 639px) {
+      .msg-box { padding: .875rem 1rem; margin-bottom: 1rem; }
+      .card-actions { width: 100%; }
+      .card-btn { flex: 1; white-space: nowrap; padding-left: .75rem; padding-right: .75rem; text-align: center; }
+    }
+    @media (min-width: 640px) {
+      .msg-summary { cursor: default; }
+      .msg-chevron { display: none; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen py-8 px-4 sm:px-6">
@@ -49,15 +62,16 @@
     </header>
 
     <!-- תיבת נוסח ההודעה (גלויה תמיד) -->
-    <section class="bg-white border border-emerald-200 rounded-2xl shadow-sm p-5 sm:p-6 mb-6">
-      <h2 class="text-sm sm:text-base font-bold text-emerald-800 mb-3">
-        הצעת הנוסח להודעה - מומלץ לשנות ולהתאים עם מילים אישיות ממך
-      </h2>
-      <p class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+    <details id="msg-box" class="msg-box bg-white border border-emerald-200 rounded-2xl shadow-sm p-5 sm:p-6 mb-6">
+      <summary class="msg-summary text-sm sm:text-base font-bold text-emerald-800">
+        <span>הצעת הנוסח להודעה - מומלץ לשנות ולהתאים עם מילים אישיות ממך</span>
+        <svg class="msg-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
 שלום, כל ילד שלישי בישראל חי בחוסר ביטחון תזונתי. אלו ילדות וילדים שיושבים בכיתה רעבים, מתקשים להתרכז ומתביישים להזמין חברים הביתה.
 [תפקיד ושם], אנא היכנס/י לאירוע. הבטח/י בתקציב הקרוב מיליארד שקל למיזם הלאומי לביטחון תזונתי ותקצב/י את מפעל ההזנה בבתי הספר. זה הזמן לשינוי.
       </p>
-    </section>
+    </details>
 
     <!-- מד התקדמות -->
     <section class="mb-6">
@@ -167,20 +181,20 @@
         info.append(nameEl, roleEl);
 
         const actions = document.createElement('div');
-        actions.className = 'flex gap-2 shrink-0';
+        actions.className = 'card-actions flex gap-2 shrink-0';
 
         const waBtn = document.createElement('a');
         waBtn.href = waUrl;
         waBtn.target = '_blank';
         waBtn.rel = 'noopener';
-        waBtn.className = 'inline-flex items-center justify-center rounded-xl px-4 py-2.5 font-bold text-white transition ' +
+        waBtn.className = 'card-btn inline-flex items-center justify-center rounded-xl px-4 py-2.5 font-bold text-white transition ' +
           (isSent ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-emerald-600 hover:bg-emerald-700');
         waBtn.textContent = isSent ? 'שליחה שוב בוואטסאפ' : 'שליחה בוואטסאפ';
         waBtn.addEventListener('click', () => setTimeout(() => markSent(r.id), 300));
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'rounded-xl px-4 py-2.5 font-medium border border-slate-300 text-slate-700 bg-white hover:bg-slate-100 transition';
+        copyBtn.className = 'card-btn rounded-xl px-4 py-2.5 font-medium border border-slate-300 text-slate-700 bg-white hover:bg-slate-100 transition';
         copyBtn.textContent = 'העתקת הנוסח';
         copyBtn.addEventListener('click', () => copyText(msg, copyBtn));
 
@@ -191,6 +205,16 @@
 
       updateProgress();
     }
+
+    // בטלפון הנוסח מקופל כאקורדיון; במסך רחב הוא תמיד פתוח
+    (function () {
+      const box = document.getElementById('msg-box');
+      const wide = window.matchMedia('(min-width: 640px)');
+      const sync = () => { box.open = wide.matches; };
+      sync();
+      wide.addEventListener('change', sync);
+      box.querySelector('summary').addEventListener('click', e => { if (wide.matches) e.preventDefault(); });
+    })();
 
     renderCards();
   </script>
