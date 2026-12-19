@@ -78,3 +78,41 @@
   </main>
 
   <script>
+    const recipients = [
+      { id: 'eizenkot', name: 'גדי איזנקוט', role: 'ראש הממשלה', gender: 'm', phone: '972544889485' },
+      { id: 'benhorin', name: 'לירן אבישר בן חורין', role: 'שרת האוצר', gender: 'f', phone: '972509562929' },
+      { id: 'lazimi', name: 'נעמה לזימי', role: 'שרת העבודה והרווחה', gender: 'f', phone: '972559209116' },
+      { id: 'altshuler', name: 'עדי אלטשולר', role: 'שרת החינוך', gender: 'f', phone: '972526610067' },
+      { id: 'ginzburg', name: 'איתן גינזבורג', role: 'שר הבריאות', gender: 'm', phone: '972526663456' }
+    ];
+
+    function buildMessage(r) {
+      const enter = r.gender === 'f' ? 'היכנסי' : 'היכנס';
+      const ensure = r.gender === 'f' ? 'הבטיחי' : 'הבטח';
+      const budget = r.gender === 'f' ? 'תקצבי' : 'תקצב';
+      return `שלום, כל ילד שלישי בישראל חי בחוסר ביטחון תזונתי. אלו ילדות וילדים שיושבים בכיתה רעבים, מתקשים להתרכז ומתביישים להזמין חברים הביתה.\n${r.role}${r.name}, אנא ${enter} לאירוע. ${ensure} בתקציב הקרוב מיליארד שקל למיזם הלאומי לביטחון תזונתי ו${budget} את מפעל ההזנה בבתי הספר. זה הזמן לשינוי.`; }  const STORAGE_KEY = 'mazon1_sent_ids'; let sentIds = JSON.parse(localStorage.getItem(STORAGE_KEY) \vert{}\vert{} '[]');  function updateProgress() { const validSent = sentIds.filter(id => recipients.some(r => r.id === id)); const count = validSent.length; const total = recipients.length; document.getElementById('progress-text').textContent = `${count} מתוך ${total} נפתחו`; document.getElementById('progress-bar').style.width = `${(count / total) * 100}%`;
+    }
+
+    function markSent(id) {
+      if (!sentIds.includes(id)) {
+        sentIds.push(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sentIds));
+      }
+      renderCards();
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'הועתק!';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+      recipients.forEach(r => {
+        const isSent = sentIds.includes(r.id);
+        const msg = buildMessage(r);
+        const waUrl = `
